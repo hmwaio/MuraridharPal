@@ -1,0 +1,116 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap");
+@import "tailwindcss";
+
+
+@theme {
+  --animate-marquee: marquee 100s linear infinite;
+
+  /* Premium dark vintage palette */
+  --color-bg-primary: #111827;
+  --color-card: #18212f;
+  --color-accent: #c89b63;
+  --color-accent-blue: #8fa5ff;
+  --color-text-primary: #eae7df;
+  --color-text-secondary: #a1a1aa;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    background: #111827;
+    color: #eae7df;
+    overflow-x: hidden;
+    user-select: none;
+  }
+
+  .heading-font,
+  h1,
+  h2,
+  h3,
+  .logo-font {
+    font-family: "Cormorant Garamond", serif;
+  }
+
+  /* line clamp */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* premium scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #111827;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #c89b63, #8fa5ff);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    opacity: 0.9;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #c89b63 #111827;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* animations */
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.7s ease-out;
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(-50%);
+    }
+
+    to {
+      transform: translateX(0);
+    }
+  }
+}

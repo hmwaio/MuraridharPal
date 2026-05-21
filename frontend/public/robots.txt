@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: src/assets/profile.webp
+Disallow: src/assets/
+Disallow: /src/utils/constant.js
